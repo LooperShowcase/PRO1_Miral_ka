@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>Data from JSON</h1>
+    <pre id = "output"></pre>
+    <div id = "user"></div>
+<script>
+    fetch( "/api/data")
+    .then((response) => response.json())
+    .then((user) => { 
+        document.getElementById("user").innerHTML = `
+        <p><strong>Name:</strong>${user.name} </p>
+        <p><strong>Email:</strong>${user.email} </p>
+        <p><strong>Age:</strong>${user.age} </p>
+        <p><strong>City:</strong> ${user.city} </p>
+          ` ; 
+    })
+    .catch((error) => {
+        document.getElementById("user").innerHTML = "Error loading user data" ; 
+        console.error("Error: , error ");
+    
+    });
+</script>
+</body>
+</html>
